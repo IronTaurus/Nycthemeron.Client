@@ -4,6 +4,7 @@ import Attribute from './SubComponents/Sheet_Attributes';
 import { agility_img, body_img, mind_img, mystic_img, presence_img } from "../assets/Sheet_Art/index";
 import { useState } from "react";
 import TextInput from "./SubComponents/TextInput";
+import ItemList from "./ItemList";
 
 const CharacterSheet = () => {
     // const PortraitFrame = styled.img`
@@ -179,7 +180,7 @@ const CharacterSheet = () => {
                     
                 </div>
                 <div className="inventory-items">
-                    {/* <Inventory/> */}
+                    <ItemList/>
                 </div>
             </div>
             <div className="right-col">
