@@ -17,14 +17,14 @@ const CharacterSheet = () => {
     const [armor, setArmor] = useState({current: 0, base: 0, magical: 0});
 
     return(
-        <div className="charactersheet">
-            <div className="left-col">
-                <div className="portrait-picture">
+        <div className="flex gap-8">
+            <div className="flex flex-col">
+                <div className="bg-stone-700 rounded-md p-2 w-30 h-45">
                     <div className="portrait-box">
                         {/* <PortraitFrame src={portrait_frame}/> */}
                     </div>
                 </div>
-                <div className="person-info">
+                <div className="bg-stone-700 rounded-md p-2 w-30 h-45">
                     {/*This is the block for personal info such as Name, Race, Class, Religion, Level and Talent-points.*/}
                     {/* <PersonInfo/> */}
                 </div>
@@ -45,10 +45,10 @@ const CharacterSheet = () => {
                     <Attribute name="Mystic" path={mystic_img}/>
                     <Attribute name="Presence" path={presence_img}/>
                 </div>
-                <div className="flex flex-col justify-center border border-1 border-slate-600 bg-stone-800 rounded-md p-2">
+                <div className="flex flex-col justify-center border border-1 border-slate-600 bg-stone-800 rounded-md p-2 w-fit">
                     {/*This is the block for the base stats such as Max Health, Current Health, Temp-Health Spirit, Armor, Current Armor and Temp-Armor.*/}
                     <div>
-                        <h5 className="flex flex-col ">Health</h5>
+                        <h5 className="flex flex-col">Health</h5>
                         <div className="flex rounded-md text-sm justify-between gap-4 w-fit text-emerald-600">
                             <div className="flex gap-2">
                                 Current
@@ -183,8 +183,10 @@ const CharacterSheet = () => {
                     <ItemList/>
                 </div>
             </div>
-            <div className="right-col">
-                <div className="trait-list">
+            <div className="flex flex-col ">
+                <div className="bg-stone-700 rounded-md p-2">
+                    Talents and Traits
+                    {/* <TalentList/> */}
                 </div>
             </div>
         </div>

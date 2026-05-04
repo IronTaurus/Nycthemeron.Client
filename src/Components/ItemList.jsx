@@ -12,7 +12,7 @@ const ItemList = () => {
 
 
     useEffect (() => {
-        fetch("http://localhost:5297/items")
+        fetch("/api/items")
         .then ((res) => res.json())
         .then ((recievingData) => {
             setData(recievingData);
@@ -29,7 +29,7 @@ const ItemList = () => {
     },[data])
 
     return(
-        <div className="cursor-pointer" onMouseEnter={() => setOpenList(true)} onMouseLeave={() => setOpenList(false)}>
+        <div className="cursor-pointer w-fit" onMouseEnter={() => setOpenList(true)} onMouseLeave={() => setOpenList(false)}>
         <img src={add_ico}/>
         <div className={`${openList ? `flex` : `hidden`} flex-col bg-stone-800 text-left w-fit absolute pl-2 pr-2 hover:bg-stone-600 rounded-md`}>
             <div className="cursor-pointer" onMouseEnter={() => setOpenWeapons(true)} onMouseLeave={() => setOpenWeapons(false)}>

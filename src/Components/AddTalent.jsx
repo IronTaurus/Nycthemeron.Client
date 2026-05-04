@@ -51,7 +51,7 @@ const AddTalent = () => {
  
 
     try {
-    const response = await fetch("http://localhost:5297/talents", {
+    const response = await fetch("/api/talents", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

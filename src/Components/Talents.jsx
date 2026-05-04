@@ -6,7 +6,7 @@ const Talents = () => {
   const [data, setData] = useState();
 
   useEffect(() => {
-    fetch("http://localhost:5297/talents")
+    fetch("/api/talents")
       .then((res) => res.json())
       .then((recievingData) => {
         setData(recievingData);
@@ -24,7 +24,7 @@ const Talents = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5297/talents/${id}`, {
+      const response = await fetch(`/api/talents/${id}`, {
         method: "DELETE",
       });
 
@@ -60,8 +60,8 @@ const Talents = () => {
 
     const filteredTalents =
       activeAttributes.length === 0
-        ? []
-        : data.filter((talent) =>
+        ? data || []
+        : (data || []).filter((talent) =>
             talent.talentTypes?.some((type) =>
               activeAttributes.includes(type.name)
             )
