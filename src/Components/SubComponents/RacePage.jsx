@@ -304,7 +304,9 @@ const RacePage = ({ race, raceList, confirmSelectedRace }) => {
         </div>
         {/*Right Side*/}
         <div className='flex flex-col gap-4'>
-          <div className="flex flex-col bg-stone-800 w-[85%] h-full p-6 self-center border border-stone-900 rounded-md">
+          <div>
+          
+            <div className="flex flex-col bg-stone-800 w-[85%] h-full p-6 self-center border border-stone-900 rounded-md">
             <h2 className="text-orange-200 text-md">Choosable starting talents</h2>
             <div className='self-center flex flex-row gap-4'>
               {race?.chooseableTalents?.map((talent) =>
@@ -351,7 +353,56 @@ const RacePage = ({ race, raceList, confirmSelectedRace }) => {
             <div className="flex flex-row gap-4 self-center gap-4">
 
             </div>          
+            </div>  
+            <div className="flex flex-col bg-stone-800 w-[85%] h-full p-6 self-center border border-stone-900 rounded-md">
+            <div className='self-center flex flex-row gap-4'>
+              {race?.chooseableTalents?.map((talent) =>
+                <div key={talent.id} className="
+                    flex flex-col relative mt-2 overflow-visible text-sm
+                  ">
+                  <h3 className={`
+                    cursor-pointer relative z-10                 
+                    p-1
+                    hover:scale-105 
+                    transition-transform
+                    cursor-pointer
+                    bg-stone-800
+                    border ${selectedOptions.ChosenTalent?.id === talent.id ? 'border-yellow-400' : 'border-white'} 
+                    rounded-md
+                    h-8
+                    w-40
+                    ${selectedOptions.ChosenTalent?.id === talent.id ? 'bg-stone-700' : ''}
+                    `}
+                    onMouseEnter={() => toggleView(talent.id, true)}
+                    onMouseLeave={() => toggleView(talent.id, false)}
+                    onClick={() => handleOptionChange("ChosenTalent", talent)}
+                  >
+                    {talent.title}
+                  </h3>
+                  {viewTrait[talent.id] && (
+                    <div className="        
+                        absolute 
+                        mt-8
+                        bg-stone-700 
+                        border border-stone-900 
+                        rounded-bl-md
+                        rounded-r-md
+                        p-2 
+                        shadow-lg 
+                        w-full
+                        z-50">
+                      {talent.description}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="flex flex-row gap-4 self-center gap-4">
+
             </div>          
+            </div>  
+          </div>
+        
             <div className="flex flex-col gap-2 self-center w-[85%]">
 
             <h2 className="text-2xl text-orange-400 mb-4">{race?.name}</h2>
